@@ -1,0 +1,40 @@
+classDiagram
+    class Client {
+        int Document
+        string Name
+        string Phone
+        string Email
+        string Address
+    }
+
+    class Vehicle {
+        string Plate
+        string Brand
+        string Model
+        DateOnly Year
+        string VehicleType
+        int ClientDocument
+    }
+
+    class Inspector {
+        int Document
+        string Name
+        int Phone
+        string Email
+        string InspectionType
+    }
+
+    class Appointment {
+        int Id
+        int ClientDocument
+        string VehiclePlate
+        int InspectorDocument
+        DateTime DateTime
+        string Status
+    }
+
+    Client "1" --> "*" Vehicle
+    Vehicle "*" --> "*" Appointment
+    Inspector "*" --> "*" Appointment
+
+    
